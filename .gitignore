@@ -1,0 +1,9 @@
+assets/
+.vpi-cache/
+__pycache__/
+*.pyc
+node_modules/
+output/
+*.pptx
+*.mp4
+*.zip
