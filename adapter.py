@@ -13,7 +13,12 @@ def bind(core,assets,query):
  cli=[sys.executable,'-I','-B','-c',"import runpy,sys;from pathlib import Path;p=Path(sys.argv.pop(1)).resolve();sys.path.insert(0,str(p.parent));runpy.run_path(str(p),run_name='__main__')",str(core/'preview_cli.py')]
  if not any(t in query.lower() for t in ('s12','s13','s15','2022','2023','2025')):
   if any(t in query for t in ('方向光','环境光场','环境照明')) and any(t in query for t in ('静态','不做动画','不需要动画')):
-   query='S13 静态光场 '+query
+   # Keep the original Chinese lighting brief. Reject other unrecognized constraints.
+   import re
+   q=re.sub(r'[，、,。\s]','',query)
+   if re.fullmatch(r'(?:黑色基底|黑底)?暖金色?(?:方向光|环境光场|环境照明)(?:静态|不做动画|不需要动画)',q):
+    query='s13-static-gold'
+   else:query='S13 静态光场 '+query
   elif '黑金' in query and not any(t in query for t in ('布面','织物')):raise ValueError('Specify material, lighting or spatial design')
  item=json.loads(run(*cli,'route',query))
  run(*cli,'verify',item['pack'],'--target',str(assets))
