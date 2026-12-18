@@ -1,21 +1,17 @@
-# Video workbench · adapter preview
+# Video adapter for the S12 and S13 maintenance preview
 
-[Visual gallery / 应用示例](https://github.com/Khazix0616/visual-reverse-engineering/tree/07698847df9a2ca7d5bff9ab2f060a6d6de2568a/examples) · [Asset notices](https://github.com/Khazix0616/visual-reverse-engineering/blob/07698847df9a2ca7d5bff9ab2f060a6d6de2568a/NOTICE.md)
+This adapter requires the paired core commit 89430304e2090c22fe02c949786a25dc4e7f08d4. Keep these two checkouts next to one another. Use Git and Python 3.12 or newer from a new working directory.
 
-Limited prerelease. This repository tests one connection to an exact VisualCore commit. It excludes private inputs, full production workflows, the five production protocols and parity certification.
-
-本预览只验证受限适配链。使用固定版本的核心资源，保留署名及许可。历史项目及完整工作台不在本版范围内。
-
-## Setup
-
-Run from this checkout with Git and Python 3.12. Use a new sibling folder for the core. The adapter checks the commit and hashes of consumed code and assets.
-
-    git clone --depth 1 --branch v0.1.0-preview.1 https://github.com/Khazix0616/visual-reverse-engineering.git ../core
+    git clone --branch v0.2.0-preview.2 --depth 1 https://github.com/Khazix0616/visual-reverse-engineering.git core
+    git clone --branch v0.2.0-preview.2 --depth 1 https://github.com/Khazix0616/video-production-workbench.git Video
+    cd Video
     git -C ../core rev-parse HEAD
-
-Expected commit 07698847df9a2ca7d5bff9ab2f060a6d6de2568a.
-
+    python ../core/preview_cli.py doctor
     python ../core/preview_cli.py fetch light-motion --target ../core/assets
+
+Use [the visual catalog](https://github.com/Khazix0616/visual-reverse-engineering/tree/89430304e2090c22fe02c949786a25dc4e7f08d4/examples) to select a registered ID. The adapter rejects a mismatched core. To restore offline, add --offline followed by a folder containing the original named ZIP files to each fetch command.
+
+本次只更新既有预览范围。安装前请核对核心提交和资产摘要。实际播放仍有掉帧风险。完整协议、历史项目及第三方素材未随附。
 
 ## Run the test
 
@@ -29,3 +25,22 @@ Decoding does not demonstrate smooth presentation. The core preview has measured
 ## Rollback and rights
 
 Retain the matching checkout pair, core.lock.json and verified downloads. Restore them together to roll back. Stop on integrity failure. Code is MIT. Original preview visuals by Khazix0616 use CC BY 4.0. Keep the linked notices and disclose changes.
+
+## Timed playback check
+
+Set PLAYWRIGHT_ENTRY to the installed Playwright index.mjs, VISUAL_EDGE_EXE to Edge and FFPROBE to ffprobe. Use trusted workbench MP4s only. Run the following with a fresh output prefix. Set VPI_LOOP=1 for two complete cycles of a looping component. Leave it unset for a one-shot film.
+
+    node inspect-playback.mjs receipt clip.mp4
+
+The local file passes through the browser AVC decoder and a full-size 2D canvas at its original 60 Hz timestamps. Inspect gaps above 25 ms, lateness beyond one frame, decoder starvation and elapsed time in the JSON trace. This checks submission to the canvas. Check physical scanout, audio and native video element playback independently.
+
+## Compare native playback paths
+
+Set FFMPEG to the path of your FFmpeg executable. Use a different, absent output directory for every run. Use once for a linear clip. Use loop only for cyclic material. Use continuous to make a local two-cycle stream copy with FFmpeg and check both cycles against the original compressed packets and PTS. The extra MP4 is diagnostic and can increase disk usage. The input is preserved.
+
+    node native-playback.mjs native-test loop ../core/assets/light-motion/gold-combined.mp4
+    node native-playback.mjs contiguous-test continuous ../core/assets/light-motion/gold-combined.mp4
+
+Inspect native.json. The final tuple gives total, dropped and corrupted frames. The changes array records each observed counter change with the current media time. Callback gaps on their own cannot establish a dropped video frame. On the test host, loop seeks and startup showed losses. Continuous playback avoided the seek but still showed losses at startup or during playback. Physical display performance remains unverified.
+
+The canvas inspector reports gaps above 25 ms and delays above one frame, separately for animation timestamps and draw completion. It warms up the canvas before starting the media clock. It never changes playback rate or intentionally omits a late frame. These checks are separate from native playback.
