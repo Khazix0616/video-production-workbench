@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/Khazix0616/visual-reverse-engineering",
-  "commit": "89430304e2090c22fe02c949786a25dc4e7f08d4",
-  "tag": "v0.2.0-preview.2",
+  "commit": "893a4be72130e23ab5ac2d1dd945f2260aecbc3d",
+  "tag": "v1.0.0",
   "packs": {
     "fabric": "d08b58dd5b68bb117c6d980d0d0f07fdeb6c6990332f1906ac489e7b5f4f5a7b",
     "light-stills": "56eda6ace4d64448f14b03594cb002bef2dde33afff63fb68e84dcc91360b05c",
@@ -17,6 +17,10 @@
     "fabric/particles.mjs": "5676cddaac9aa84361e5fbd7632ed064a9a580aec7d822f4b44e84d3aaca00f9",
     "fabric/s13-embers-source.mjs": "bc2694c34cdcd0b3d43cdbbd2893e15d9520af48e2a0a21093e0b4a21e223bc1",
     "blank.html": "67a794837a567bd8f79196d104ccfe8453149d2abee960aeb29ec32601aea83c",
-    "catalog.json": "bcf36d439a2cef355dda5a3babe5d2f5dce23e9f7e877ba29fa211859c44ddf2"
+    "catalog.json": "bcf36d439a2cef355dda5a3babe5d2f5dce23e9f7e877ba29fa211859c44ddf2",
+    "production.py": "03d32d0487b336a5d024905692e6003fd9202dc12fbd513450bd7e9e5ebc8635",
+    "restore_workbenches.py": "b0431223bd56b17db977653d5537dff50c09e2d25e32d171a770b65b4219a7d0",
+    "protocols/registry.json": "298476fb6e35abeaf216bb24a4be0d34c9777c4f128ee53cf4af62aac2f18044",
+    "s12/source-lock.json": "4da2b1b0054b8706f71df13d83221aeb7c77d6fc488587172be8c3f9c4b788f0"
   }
 }

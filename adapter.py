@@ -1,4 +1,4 @@
-"""Resolve a preview asset only against the locked core checkout."""
+"""Resolve an approved asset only against the locked core checkout."""
 import argparse,json,subprocess,hashlib,sys,os
 from pathlib import Path
 def run(*args):

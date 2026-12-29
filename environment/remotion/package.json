@@ -1,0 +1,51 @@
+{
+  "name": "vibecoding-video-infrastructure",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "compositions": "remotion compositions src/index.tsx",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "node ../../scripts/test-browser.mjs",
+    "preview:tests": "vite --host 127.0.0.1 --port 5179"
+  },
+  "dependencies": {
+    "@babel/standalone": "7.28.5",
+    "@lottiefiles/dotlottie-web": "0.81.0",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.1",
+    "@react-three/postprocessing": "3.2.0",
+    "@remotion/bundler": "4.0.534",
+    "@remotion/cli": "4.0.534",
+    "@remotion/google-fonts": "4.0.534",
+    "@remotion/lottie": "4.0.534",
+    "@remotion/renderer": "4.0.534",
+    "@remotion/shapes": "4.0.534",
+    "@remotion/three": "4.0.534",
+    "@remotion/transitions": "4.0.534",
+    "@theatre/core": "0.7.2",
+    "@theatre/studio": "0.7.2",
+    "d3": "7.9.0",
+    "gl-transitions": "1.74.0",
+    "gsap": "3.15.0",
+    "lottie-web": "5.13.0",
+    "motion": "14.1.0",
+    "postprocessing": "6.39.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.534",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/babel__standalone": "7.1.9",
+    "@types/d3": "7.4.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.186.0",
+    "playwright": "1.64.0",
+    "svgo": "4.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
+  }
+}

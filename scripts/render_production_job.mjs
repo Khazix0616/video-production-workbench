@@ -1,0 +1,15 @@
+import {bundle} from '../environment/remotion/node_modules/@remotion/bundler/dist/index.js';
+import {selectComposition,renderStill,renderMedia} from '../environment/remotion/node_modules/@remotion/renderer/dist/index.js';
+import fs from 'node:fs';import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..');const job=path.resolve(process.argv[2]||'');if(!job.startsWith(root+path.sep))throw Error('Workspace job required');
+const config=JSON.parse(fs.readFileSync(path.join(job,'job.json')));const action=process.argv[3]||'render';const output=path.join(job,'renders/final.mp4');
+if(action==='render'&&fs.existsSync(output))throw Error('Existing accepted or failed output requires explicit new job; never overwrite');
+const start=Date.now();const serveUrl=await bundle({entryPoint:path.join(job,'remotion/Root.tsx'),publicDir:path.join(job,'assets'),webpackOverride:c=>({...c,resolve:{...c.resolve,modules:[path.join(root,'environment/remotion/node_modules'),...(c.resolve.modules||[])]}})});
+const central=path.resolve(process.env.VISUAL_CORE_ROOT||path.join(root,'..','visual-reverse-engineering'));
+const browserExecutable=process.env.VISUAL_BROWSER_EXE||path.join(central,'vendor/playwright-browsers/chromium-1243/chrome-win64/chrome.exe');
+if(!fs.existsSync(browserExecutable))throw Error('MISSING_PINNED_BROWSER: restore Chromium 1243 or configure VISUAL_BROWSER_EXE after version review');
+const opts={serveUrl,port:3132,browserExecutable,chromiumOptions:{gl:'angle'},timeoutInMilliseconds:45000};
+const composition=await selectComposition({...opts,id:'ProductionJob'});
+if(action==='preview')for(const frame of [...new Set([0,...config.scenes.map(s=>s.from+Math.floor(s.durationInFrames/2)),...config.boundaries.flatMap(b=>[b.commit_frame-1,b.commit_frame,b.commit_frame+1]),config.durationInFrames-1])])await renderStill({...opts,composition,frame,output:path.join(job,`qa/frame-${String(frame).padStart(5,'0')}.png`),overwrite:false});
+else await renderMedia({...opts,composition,codec:'h264',crf:18,concurrency:1,pixelFormat:'yuv420p',colorSpace:'bt709',outputLocation:output,overwrite:false});
+fs.writeFileSync(path.join(job,`qa/remotion-${action}.json`),JSON.stringify({command:process.argv,version:'4.0.534',elapsed_seconds:(Date.now()-start)/1000,composition,status:'EXECUTED_PENDING_VISUAL_AND_MEDIA_QA'},null,2));console.log(JSON.stringify({action,elapsed_seconds:(Date.now()-start)/1000}));

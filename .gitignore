@@ -7,3 +7,11 @@ output/
 *.pptx
 *.mp4
 *.zip
+
+node_modules/
+__pycache__/
+tests/production-jobs/
+production/jobs/
+reports/
+integrations/openfilm-state/
+.env

@@ -1,0 +1,13 @@
+{
+  "name": "vpi-openfilm-runtime",
+  "private": true,
+  "dependencies": {
+    "openfilm": "0.2.6",
+    "playwright-core": "1.63.0"
+  },
+  "overrides": {
+    "openfilm": {
+      "playwright-core": "1.63.0"
+    }
+  }
+}
