@@ -58,3 +58,9 @@ Use Node 24, Python 3.12, Edge, FFmpeg and FFprobe, OpenCV, NumPy and Pillow. Se
     python job.py run tests/production-jobs/my-job
 
 Use --engine openfilm for the second engine. The original template starts with neutral content and a shared frame clock. Replace the content in your project. Selected source assets require explicit license and source review. Keep target jobs and Studio state private. Check technical-qa.json and the final visual review independently. The Remotion build requests BT.709 explicitly. Inspect the actual stream before grading it.
+
+## S12 source entry
+
+Keep the paired core v1.0.0 checkout. Run `python -B scripts/resolve_central.py --workflow s12-title-card` from the Video repository. The resolver verifies the core source lock, the current engine and the selected skill and workflow instructions. Without options it still returns the public asset catalog.
+
+For a browser host, import `mountWorkflow` from `../core/s12/engine/workflows.mjs` and pass the returned ID, an owned host element, the host Three.js module and original content options. The six IDs are s12-cinematic-typography, s12-title-card, s12-pickem-transition, s12-lower-third, s12-motion-grammar and s12-visual-integration. The three retired fabric routes remain rejected. The source lookup does not certify rendering on a particular target.
